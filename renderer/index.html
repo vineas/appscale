@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplikasi Gudang</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="nav-header">
+          <div class="nav-brand">Bos Muda Grup</div>
+          <div class="nav-info">
+            Jl. Industri Raya No. 88, Kawasan Industri Modern, Jakarta Barat<br />
+            Telp: (021) 555-7890 | Fax: (021) 555-7891
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <button class="nav-btn active" onclick="showPage('penimbangan')">
+            Penimbangan
+          </button>
+          <button class="nav-btn" onclick="showPage('barang')">Master Product</button>
+          <button class="nav-btn" onclick="showPage('supplier')">
+            Supplier/Customer
+          </button>
+          <button class="nav-btn" onclick="showPage('transporter')">
+            Transporter
+          </button>
+          <button class="nav-btn" onclick="showPage('transaksiMasuk')">
+            Cek Kendaraan
+          </button>
+          <button class="nav-btn" onclick="showPage('transaksiKeluar')">
+            Laporan
+          </button>
+          <button class="nav-btn" onclick="showPage('laporan')">Setting</button>
+        </div>
+      </nav>
+
+      <!-- Page: Penimbangan -->
+      <div id="page-penimbangan" class="page active">
+        <div class="content-penimbangan">
+          <!-- 🔹 Form Penimbangan -->
+          <div class="form-section">
+            <!-- 🔹 Indikator Timbangan -->
+            <div class="weight-display">
+              <div class="weight-screen" id="indicator-display">
+                11549 kg
+                <!-- <p class="weight-unit">kg</p> -->
+              </div>
+            </div>
+            <form id="form-penimbangan">
+              <input type="hidden" id="edit-id-penimbangan" value="" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Mode Penimbangan *</label>
+                  <select title="mode-penimbangan" id="mode-penimbangan" required>
+                    <option value="normal">Normal</option>
+                    <option value="reflaksi_persen">Reflaksi %</option>
+                    <option value="reflaksi_kg">Reflaksi Kg</option>
+                    <option value="harga_satuan">Harga Satuan</option>
+                    <option value="reflaksi_persen_harga">
+                      Reflaksi % dan Harga
+                    </option>
+                    <option value="reflaksi_kg_harga">
+                      Reflaksi Kg dan Harga
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>No Record *</label>
+                  <input disabled type="text" id="kode_penimbangan" required />
+                </div>
+                <div class="form-group">
+                  <label>No. Kendaraan *</label>
+                  <input type="text" id="no_kendaraan" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Sopir *</label>
+                  <input type="text" id="sopir" required />
+                </div>
+                <div class="form-group">
+                  <label>Operator *</label>
+                  <input type="text" id="operator" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nama Barang</label>
+                  <input type="text" id="barang" required />
+                </div>
+                <div class="form-group">
+                  <label>Supplier/Customer *</label>
+                  <input type="text" id="supplier" required />
+                </div>
+                <div class="form-group">
+                  <label>Transporter *</label>
+                  <input type="text" id="transporter" required />
+                </div>
+              </div>
+              <div class="form-group">
+                  <label>No DO/PO *</label>
+                  <input type="text" id="no_do_po" required />
+                </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('penimbangan')"
+                  style="display: none"
+                  id="btn-cancel-penimbangan"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 🔹 Tabel Penimbangan -->
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Hasil Penimbangan</h2>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal & Jam </th>
+                    <th>Aksi</th>
+                    <th>Berat (kg)</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-penimbangan">
+                  <tr>
+                    <td>2021-01-01 00:00</td>
+                    <td>Timbang I</td>
+                    <td>9356</td>
+                  </tr>
+                  <tr>
+                    <td>2021-01-01 00:00</td>
+                    <td>Timbang II</td>
+                    <td>11549</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Barang -->
+      <div id="page-barang" class="page">
+        <div class="content">
+          <div class="form-section">
+            <h2 id="form-title-barang">Tambah Barang Baru</h2>
+            <form id="form-barang">
+              <input type="hidden" id="edit-id-barang" value="" />
+              <div class="form-group">
+                <label>Kode Barang *</label>
+                <input type="text" id="kode_barang" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Barang *</label>
+                <input type="text" id="nama_barang" required />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('barang')"
+                  style="display: none"
+                  id="btn-cancel-barang"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Daftar Barang</h2>
+              <input
+                type="text"
+                id="search-barang"
+                placeholder="🔍 Cari..."
+                class="search-input"
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama Barang</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-barang"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Supplier -->
+      <div id="page-supplier" class="page">
+        <div class="content">
+          <div class="form-section">
+            <h2 id="form-title-supplier">Tambah Supplier Baru</h2>
+            <form id="form-supplier">
+              <input type="hidden" id="edit-id-supplier" value="" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Kode *</label>
+                  <input type="text" id="kode_supplier" required />
+                </div>
+                <div class="form-group">
+                  <label>Nama Supplier *</label>
+                  <input type="text" id="nama_supplier" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Alamat</label>
+                <textarea id="alamat" rows="3"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Kota</label>
+                  <input type="text" id="kota" />
+                </div>
+                <div class="form-group">
+                  <label>PIC</label>
+                  <input id="pic" rows="3" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Telepon</label>
+                  <input type="number" id="telepon" />
+                </div>
+                <div class="form-group">
+                  <label>Facsimile</label>
+                  <input type="number" id="facsimile" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('supplier')"
+                  style="display: none"
+                  id="btn-cancel-supplier"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Daftar Supplier</h2>
+              <input
+                type="text"
+                id="search-supplier"
+                placeholder="🔍 Cari..."
+                class="search-input"
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Alamat</th>
+                    <th>Kota</th>
+                    <th>Telepon</th>
+                    <th>Fax</th>
+                    <th>PIC</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-supplier"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Transporter -->
+      <div id="page-transporter" class="page">
+        <div class="content">
+          <div class="form-section">
+            <h2 id="form-title-transporter">Tambah Transporter Baru</h2>
+            <form id="form-transporter">
+              <input type="hidden" id="edit-id-transporter" value="" />
+              <div class="form-group">
+                <label>Kode Transporter *</label>
+                <input type="text" id="kode_transporter" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Transporter *</label>
+                <input type="text" id="nama_transporter" required />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('transporter')"
+                  style="display: none"
+                  id="btn-cancel-transporter"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Daftar transporter</h2>
+              <input
+                type="text"
+                id="search-transporter"
+                placeholder="🔍 Cari..."
+                class="search-input"
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama Transporter</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-transporter"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Transaksi Masuk -->
+      <div id="page-transaksiMasuk" class="page">
+        <div class="content">
+          <div class="form-section">
+            <h2 id="form-title-transaksiMasuk">Tambah Transaksi Masuk</h2>
+            <form id="form-transaksiMasuk">
+              <input type="hidden" id="edit-id-transaksiMasuk" value="" />
+              <div class="form-group">
+                <label>Kode Transaksi *</label>
+                <input type="text" id="kode_transaksi_masuk" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Transaksi *</label>
+                <input type="text" id="nama_transaksi_masuk" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Kategori</label>
+                  <input type="text" id="kategori-transaksiMasuk" />
+                </div>
+                <div class="form-group">
+                  <label>Lokasi</label>
+                  <input type="text" id="lokasi-transaksiMasuk" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Jumlah</label>
+                  <input type="number" id="jumlah-transaksiMasuk" value="0" />
+                </div>
+                <div class="form-group">
+                  <label>Satuan</label>
+                  <input type="text" id="satuan-transaksiMasuk" />
+                </div>
+                <div class="form-group">
+                  <label>Harga (Rp)</label>
+                  <input type="number" id="harga-transaksiMasuk" value="0" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Keterangan</label>
+                <textarea id="keterangan-transaksiMasuk" rows="3"></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('transaksiMasuk')"
+                  style="display: none"
+                  id="btn-cancel-transaksiMasuk"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Daftar Transaksi Masuk</h2>
+              <input
+                type="text"
+                id="search-transaksiMasuk"
+                placeholder="🔍 Cari..."
+                class="search-input"
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Kategori</th>
+                    <th>Jumlah</th>
+                    <th>Harga</th>
+                    <th>Lokasi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-transaksiMasuk"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Transaksi Keluar -->
+      <div id="page-transaksiKeluar" class="page">
+        <div class="content">
+          <div class="form-section">
+            <h2 id="form-title-transaksiKeluar">Tambah Transaksi Keluar</h2>
+            <form id="form-transaksiKeluar">
+              <input type="hidden" id="edit-id-transaksiKeluar" value="" />
+              <div class="form-group">
+                <label>Kode Transaksi *</label>
+                <input type="text" id="kode_transaksi_keluar" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Transaksi *</label>
+                <input type="text" id="nama_transaksi_keluar" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Kategori</label>
+                  <input type="text" id="kategori-transaksiKeluar" />
+                </div>
+                <div class="form-group">
+                  <label>Lokasi</label>
+                  <input type="text" id="lokasi-transaksiKeluar" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Jumlah</label>
+                  <input type="number" id="jumlah-transaksiKeluar" value="0" />
+                </div>
+                <div class="form-group">
+                  <label>Satuan</label>
+                  <input type="text" id="satuan-transaksiKeluar" />
+                </div>
+                <div class="form-group">
+                  <label>Harga (Rp)</label>
+                  <input type="number" id="harga-transaksiKeluar" value="0" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Keterangan</label>
+                <textarea id="keterangan-transaksiKeluar" rows="3"></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('transaksiKeluar')"
+                  style="display: none"
+                  id="btn-cancel-transaksiKeluar"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Daftar Transaksi Keluar</h2>
+              <input
+                type="text"
+                id="search-transaksiKeluar"
+                placeholder="🔍 Cari..."
+                class="search-input"
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Kategori</th>
+                    <th>Jumlah</th>
+                    <th>Harga</th>
+                    <th>Lokasi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-transaksiKeluar"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Laporan -->
+      <div id="page-laporan" class="page">
+        <div class="content">
+          <div class="form-section">
+            <h2 id="form-title-laporan">Tambah Laporan</h2>
+            <form id="form-laporan">
+              <input type="hidden" id="edit-id-laporan" value="" />
+              <div class="form-group">
+                <label>Kode Laporan *</label>
+                <input type="text" id="kode_laporan" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Laporan *</label>
+                <input type="text" id="nama_laporan" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Kategori</label>
+                  <input type="text" id="kategori-laporan" />
+                </div>
+                <div class="form-group">
+                  <label>Lokasi</label>
+                  <input type="text" id="lokasi-laporan" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Jumlah</label>
+                  <input type="number" id="jumlah-laporan" value="0" />
+                </div>
+                <div class="form-group">
+                  <label>Satuan</label>
+                  <input type="text" id="satuan-laporan" />
+                </div>
+                <div class="form-group">
+                  <label>Harga (Rp)</label>
+                  <input type="number" id="harga-laporan" value="0" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Keterangan</label>
+                <textarea id="keterangan-laporan" rows="3"></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="resetForm('laporan')"
+                  style="display: none"
+                  id="btn-cancel-laporan"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="table-section">
+            <div class="table-header">
+              <h2>Daftar Laporan</h2>
+              <input
+                type="text"
+                id="search-laporan"
+                placeholder="🔍 Cari..."
+                class="search-input"
+              />
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Kategori</th>
+                    <th>Jumlah</th>
+                    <th>Harga</th>
+                    <th>Lokasi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-laporan"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
